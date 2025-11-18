@@ -25,7 +25,6 @@ intents.message_content = True    # needed for prefix commands like /hello
 # Bot setup
 bot = commands.Bot(command_prefix="/", intents=intents)
 
-TEST_GUILD_ID = 123456789012345678  # replace with your server's ID
 
 
 def has_manage_roles_or_admin(member: discord.Member) -> bool:
@@ -42,10 +41,9 @@ async def on_ready():
     print(f"Logged in as {bot.user} (ID: {bot.user.id})")
     print("------")
 
-    guild = discord.Object(id=TEST_GUILD_ID)
     try:
-        await bot.tree.sync(guild=guild)
-        print("Slash commands synced to test guild.")
+        await bot.tree.sync()
+        print("Slash commands synced globally.")
     except Exception as e:
         print(f"Failed to sync commands: {e}")
 
